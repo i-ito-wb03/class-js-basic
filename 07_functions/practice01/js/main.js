@@ -13,6 +13,15 @@ showWelcome();
 // 何度でも呼び出すことができる
 showWelcome();
 
+// 1. アロー関数の定義
+const printLog = () => {
+    console.log('--- システムチェック開始 ---');
+    console.log('異常はありませんでした。');
+};
+
+// 2. 関数の呼び出し（2回実行）
+printLog();
+printLog();
 
 /*
 【コンソールの出力結果】
