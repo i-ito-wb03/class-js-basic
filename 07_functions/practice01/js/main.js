@@ -25,7 +25,7 @@ printLog();
 
 const cartDisplay = document.getElementById('cart-display');
 const addCartBtn = document.getElementById('add-cart-btn');
-const clearCarBtn = document.getElementById('clear-cart-btn');
+const clearCartBtn = document.getElementById('clear-cart-btn');
 
 // カート内の商品点数
 let itemCount = 0;
@@ -36,6 +36,21 @@ const clearCart = () => {
     cartDisplay.textContent = 'カートに商品はありません（0点）';
     cartDisplay.classList.remove('has-item');
 };
+
+// 1. ページを開いた最初のタイミングで実行
+clearCart();
+
+// 2. 「商品をカートに入れる」ボタンが押されたとき
+addCartBtn.addEventListener('click', () => {
+    itemCount++;
+    cartDisplay.textContent = `現在カートに ${itemCount}点 の商品が入っています`;
+    cartDisplay.classList.add('has-item');
+});
+
+// 3. 「カートを空にする」ボタンが押されたとき（共通関数を呼び出す）
+clearCartBtn.addEventListener('click', () => {
+    clearCart();
+});
 
 /*
 【コンソールの出力結果】
