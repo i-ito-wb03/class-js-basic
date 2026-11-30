@@ -23,6 +23,10 @@ const printLog = () => {
 printLog();
 printLog();
 
+const cartDisplay = document.getElementById('cart-display');
+const addCartBtn = document.getElementById('add-cart-btn');
+const clearCarBtn = document.getElementById('clear-cart-btn');
+
 /*
 【コンソールの出力結果】
 いらっしゃいませ。
