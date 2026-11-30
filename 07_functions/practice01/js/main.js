@@ -52,6 +52,10 @@ clearCartBtn.addEventListener('click', () => {
     clearCart();
 });
 
+const orderDrink = (drink, size = 'M') => {
+    console.log(`注文：${drink}（${size}サイズ）`);
+};
+
 /*
 【コンソールの出力結果】
 いらっしゃいませ。
