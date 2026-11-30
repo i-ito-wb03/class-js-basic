@@ -27,6 +27,16 @@ const cartDisplay = document.getElementById('cart-display');
 const addCartBtn = document.getElementById('add-cart-btn');
 const clearCarBtn = document.getElementById('clear-cart-btn');
 
+// カート内の商品点数
+let itemCount = 0;
+
+// カートを空（初期状態）に戻す共通関数を定義
+const clearCart = () => {
+    itemCount = 0;
+    cartDisplay.textContent = 'カートに商品はありません（0点）';
+    cartDisplay.classList.remove('has-item');
+};
+
 /*
 【コンソールの出力結果】
 いらっしゃいませ。
