@@ -21,3 +21,21 @@ copyBtn.addEventListener('click', () => {
         copyTimerId = null; // 終了したら null に戻す
     }, 2000);
 });
+
+// ② 先程の「1秒カウンター」を二重起動しないように修正した例（setInterval）
+const counterDisplay = document.getElementById('counter-display');
+const counterStartBtn = document.getElementById('counter-start-btn');
+let count = 0;
+let counterTimerId = null;
+
+counterStartBtn.addEventListener('click', () => {
+    // すでにタイマーが動いているなら何もしない（二重起動防止）
+    if (counterTimerId !== null) {
+        return;
+    }
+
+    counterTimerId = setInterval(() => {
+        count++;
+        counterDisplay.textContent = `現在のカウント：${count}`;
+    }, 1000);
+});
