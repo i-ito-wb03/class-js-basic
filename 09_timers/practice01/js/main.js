@@ -61,3 +61,44 @@ saveBtn.addEventListener('click', () => {
         toastTimerId = null;
     }, 3000);
 });
+
+const timeDisplay = document.getElementById('timer-display');
+const startBtn = document.getElementById('start-btn');
+const stopBtn = document.getElementById('stop-btn');
+const resetBtn = document.getElementById('reset-btn');
+
+let seconds = 0;
+let stopwatchId = null;
+
+// タイマーを停止する共通関数
+const stopTimer = () => {
+    if (stopwatchId !== null) {
+        clearInterval(stopwatchId);
+        stopwatchId = null;
+    }
+};
+
+// スタートボタン
+startBtn.addEventListener('click', () => {
+    // 二重起動防止
+    if (stopwatchId !== null) {
+        return;
+    }
+
+    stopwatchId = setInterval(() => {
+        seconds++;
+        timerDisplay.textContent = seconds;
+    }, 1000);
+});
+
+// ストップボタン
+stopBtn.addEventListener('click', () => {
+    stopTimer();
+});
+
+// リセットボタン
+resetBtn.addEventListener('click', () => {
+    stopTimer();
+    seconds = 0;
+    timerDisplay.textContent = seconds;
+});
