@@ -39,3 +39,25 @@ counterStartBtn.addEventListener('click', () => {
         counterDisplay.textContent = `現在のカウント：${count}`;
     }, 1000);
 });
+
+const saveBtn = document.getElementById('save-btn');
+const toast = document.getElementById('toast');
+
+// タイマーIDを保持する変数（初期値は null）
+let toastTimerId = null;
+
+saveBtn.addEventListener('click', () => {
+    // すでに動いているタイマーがあればキャンセルしてリセット
+    if (toastTimerId !== null) {
+        clearTimeout(toastTimerId);
+    }
+
+    // トースト通知を表示
+    toast.classList.add('is-visible');
+
+    // 3秒後に通知を非表示にするタイマーをセット
+    toastTimerId = setTimeout(() => {
+        toast.classList.remove('is-visible');
+        toastTimerId = null;
+    }, 3000);
+});
